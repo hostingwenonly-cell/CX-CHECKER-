@@ -1,8 +1,12 @@
+# nixpacks.toml — force classic Nixpacks + C build deps
 [phases.setup]
-nixPkgs = ["python311", "gcc", "libffi", "openssl"]
+nixPkgs = ["python311", "gcc", "libffi", "openssl", "zlib", "pkg-config"]
 
 [phases.install]
-cmds = ["pip install --upgrade pip", "pip install -r requirements.txt"]
+cmds = [
+  "pip install --upgrade pip setuptools wheel",
+  "pip install -r requirements.txt"
+]
 
 [start]
 cmd = "python chira.py"

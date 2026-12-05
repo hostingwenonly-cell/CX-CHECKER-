@@ -1,1 +1,2 @@
-python-3.11.9
+git rm runtime.txt
+git commit -m "drop runtime.txt — Railpack uses RAILPACK_PYTHON_VERSION"
