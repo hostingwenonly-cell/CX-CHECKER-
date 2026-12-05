@@ -1,0 +1,264 @@
+# Default Shopify store domains for automatic selection
+# You can add or remove store URLs (one per line). Lines starting with # are ignored.
+https://shop.gymshark.com
+https://colourpop.com
+https://www.allbirds.com
+https://fashionnova.com
+https://stevemadden.com
+https://www.aloyoga.com
+https://c66f4f-a3.myshopify.com | 1.0 | CARD_DECLINED | Shopify Payments
+https://livefitapparel.com | 0.98 | CARD_DECLINED | Shopify Payments
+https://bikeiowa.store | 3.0 | CARD_DECLINED | Shopify Payments
+https://palace-beauty-galleria.myshopify.com | 0.98 | CARD_DECLINED | Shopify Payments
+https://5core.com | 1.99 | CARD_DECLINED | Shopify Payments
+https://exotic-world-snacks.myshopify.com | 0.75 | CARD_DECLINED | Shopify Payments
+https://www.pugliepug.com | 0.5 | Store does not ship to this address | Shopify Payments
+https://military-and-le-patches.myshopify.com | 0.98 | CARD_DECLINED | Shopify Payments
+https://packofwolvescollective.myshopify.com | 1.0 | CARD_DECLINED | Shopify Payments
+https://sangie-palm-beach.myshopify.com | 0.25 | CARD_DECLINED | Shopify Payments
+https://leviosa-shades.myshopify.com | 1.0 | Store does not ship to this address | Shopify Payments
+https://spinnywhoosh.myshopify.com | 0.98 | CARD_DECLINED | Shopify Payments
+https://gupshupgreetings.com | 2.99 | CARD_DECLINED | Shopify Payments
+https://yorkshire-fabric-shop-2.myshopify.com | 1.0 | CARD_DECLINED | Shopify Payments
+https://momoslimes.com | 0.98 | CARD_DECLINED | Shopify Payments
+https://www.kirrinfinch.com | 3.5 | CARD_DECLINED | Shopify Payments
+https://dollar-lash-clubb.myshopify.com | 0.98 | CARD_DECLINED | Shopify Payments
+https://theartofsoccer.shop | 1.0 | CARD_DECLINED | Shopify Payments
+https://carrot-top-tuning.myshopify.com | 1.0 | CARD_DECLINED | Shopify Payments
+https://the-epoxy-resin-store.myshopify.com | 4.95 | CARD_DECLINED | Shopify Payments
+https://gohypo.myshopify.com | 1.56 | CARD_DECLINED | Shopify Payments
+https://misty-mountain-gaming.myshopify.com | 0.99 | CARD_DECLINED | Shopify Payments
+https://shop-silver-moon.myshopify.com | 3.0 | CARD_DECLINED | Shopify Payments
+https://element-tattoo-supplies.myshopify.com | 1.1400000000000001 | CARD_DECLINED | Shopify Payments
+https://tfg-dp.myshopify.com | 0.66 | CARD_DECLINED | Shopify Payments
+https://thegreatnorthcoffee.com | 0.15 | CARD_DECLINED | Shopify Payments
+https://k0euqy-19.myshopify.com | 3.59 | CARD_DECLINED | Shopify Payments
+https://theeleganceofblack.com | 0.98 | CARD_DECLINED | Shopify Payments
+https://blue-nook.myshopify.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://naturegem-essentials.myshopify.com | 3.83 | CARD_DECLINED | Shopify Payments
+https://nova-evo.myshopify.com | 1.49 | CARD_DECLINED | Shopify Payments
+https://eventsapparel.myshopify.com | 4.0 | CARD_DECLINED | Shopify Payments
+https://rpcsstore.myshopify.com | 2.0 | CARD_DECLINED | Shopify Payments
+https://homerunpet-store.myshopify.com | 1.1400000000000001 | CARD_DECLINED | Shopify Payments
+https://shoppriorattire.myshopify.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://challengecoinnation.com | 2.99 | CARD_DECLINED | Shopify Payments
+https://kirrinfinch.com | 3.5 | CARD_DECLINED | Shopify Payments
+https://034c76-74-2.myshopify.com | 4.99 | CARD_DECLINED | Shopify Payments
+https://wk-wilson.com | 4.0 | CARD_DECLINED | Shopify Payments
+https://shoptheradlab.myshopify.com | 4.0 | CARD_DECLINED | Shopify Payments
+https://boardgametables.myshopify.com | 1.0 | CARD_DECLINED | Shopify Payments
+https://lapf.myshopify.com | 3.75 | CARD_DECLINED | Shopify Payments
+https://uniquecorals.myshopify.com | 2.01 | CARD_DECLINED | Shopify Payments
+https://university-of-mobile.myshopify.com | 0.25 | CARD_DECLINED | Shopify Payments
+https://cb52de-3.myshopify.com | 2.98 | CARD_DECLINED | Shopify Payments
+https://d95ccc.myshopify.com | 4.99 | CARD_DECLINED | Shopify Payments
+https://dev-cmt.myshopify.com | 4.99 | CARD_DECLINED | Shopify Payments
+https://pmdb.myshopify.com | 3.54 | CARD_DECLINED | Shopify Payments
+https://annieselke.myshopify.com | 0.8700000000000001 | CARD_DECLINED | Shopify Payments
+https://mdfinstrumentsusa.myshopify.com | 0.1 | CARD_DECLINED | Shopify Payments
+https://pork-king-good.myshopify.com | 3.49 | CARD_DECLINED | Shopify Payments
+https://one-blushing-bride.myshopify.com | 4.99 | CARD_DECLINED | Shopify Payments
+https://oasistile.myshopify.com | 4.15 | CARD_DECLINED | Shopify Payments
+https://compressionhose.myshopify.com | 4.78 | CARD_DECLINED | Shopify Payments
+https://n1tzxm-zv.myshopify.com | 1.0 | CARD_DECLINED | Shopify Payments
+https://revoltautopaint.com | 3.0 | CARD_DECLINED | Shopify Payments
+https://by-ky-studios.myshopify.com | 2.9400000000000004 | CARD_DECLINED | Shopify Payments
+https://ultrapress.myshopify.com | 0.45 | CARD_DECLINED | Shopify Payments
+https://creative-paradigm-llc.myshopify.com | 3.5 | CARD_DECLINED | Shopify Payments
+https://murphybeddepot.myshopify.com | 4.0 | CARD_DECLINED | Shopify Payments
+https://truly-inspired-paper-co.myshopify.com | 3.61 | CARD_DECLINED | Shopify Payments
+https://shoporlandopride.com | 1.8 | CARD_DECLINED | Shopify Payments
+https://builtbar.com | 2.33 | CARD_DECLINED | Shopify Payments
+https://sound-smith.myshopify.com | 2.75 | CARD_DECLINED | Shopify Payments
+https://kc-needlepoint.myshopify.com | 1.0 | CARD_DECLINED | Shopify Payments
+https://www.the-citizenry.com | 3.54 | CARD_DECLINED | Shopify Payments
+https://weedbebetteroff.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://dynamicframes.myshopify.com | 3.99 | CARD_DECLINED | Shopify Payments
+https://thicketadventure.myshopify.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://uprisingseeds.myshopify.com | 1.0 | CARD_DECLINED | Shopify Payments
+https://universeofdeals.myshopify.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://forthosespecialmoments.com | 1.0 | CARD_DECLINED | Shopify Payments
+https://breedingcage.com | 3.95 | CARD_DECLINED | Shopify Payments
+https://captaincolon.com | 0.1 | CARD_DECLINED | Shopify Payments
+https://clutchauthority.myshopify.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://freedomgorilla.myshopify.com | 4.99 | CARD_DECLINED | Shopify Payments
+https://gadsdenandculpeper.com | 2.93 | CARD_DECLINED | Shopify Payments
+https://g-debrekht-limited.myshopify.com | 3.0 | CARD_DECLINED | Shopify Payments
+https://www.storeyfamilyfarm.com | 3.0 | CARD_DECLINED | Shopify Payments
+https://endurunce-shop.myshopify.com | 3.99 | CARD_DECLINED | Shopify Payments
+https://thewoodreserve.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://town-sports-llc.myshopify.com | 2.0 | CARD_DECLINED | Shopify Payments
+https://bluecottonbusiness.myshopify.com | 3.3 | CARD_DECLINED | Shopify Payments
+https://trimsonline.com | 2.5 | CARD_DECLINED | Shopify Payments
+https://vernacular.myshopify.com | 4.95 | CARD_DECLINED | Shopify Payments
+https://sugarnspiceartworks.myshopify.com | 2.99 | CARD_DECLINED | Shopify Payments
+https://beyondhype.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://orangesweetorange.myshopify.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://aa3d42-2.myshopify.com | 4.85 | CARD_DECLINED | Shopify Payments
+https://thebeltman.myshopify.com | 4.95 | CARD_DECLINED | Shopify Payments
+https://bjornqorn.myshopify.com | 3.51 | CARD_DECLINED | Shopify Payments
+https://spotteddogcompany.com | 4.0 | CARD_DECLINED | Shopify Payments
+https://aervana.com | 4.0 | CARD_DECLINED | Shopify Payments
+https://goodjujuink.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://boardwalk-numismatics.myshopify.com | 4.0 | CARD_DECLINED | Shopify Payments
+https://violettestickers.com | 1.95 | CARD_DECLINED | Shopify Payments
+https://fullpullapp.myshopify.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://storeyfamilyfarm.com | 3.0 | CARD_DECLINED | Shopify Payments
+https://hertzsogood.myshopify.com | 3.99 | CARD_DECLINED | Shopify Payments
+https://velo-orange.myshopify.com | 3.0 | CARD_DECLINED | Shopify Payments
+https://mowerpartssource.com | 3.99 | CARD_DECLINED | Shopify Payments
+https://princeofscots.com | 0.3 | CARD_DECLINED | Shopify Payments
+https://toilettreeproducts.com | 4.95 | CARD_DECLINED | Shopify Payments
+https://5350fe.myshopify.com | 0.48 | CARD_DECLINED | Shopify Payments
+https://buffalobrewshop.myshopify.com | 0.16 | CARD_DECLINED | Shopify Payments
+https://rockadexusa.com | 2.65 | CARD_DECLINED | Shopify Payments
+https://gotrax-dev.myshopify.com | 1.99 | CARD_DECLINED | Shopify Payments
+https://go-tags.myshopify.com | 0.2 | CARD_DECLINED | Shopify Payments
+https://salesianumstore.com | 3.0 | CARD_DECLINED | Shopify Payments
+https://jewelsbrightart.myshopify.com | 2.5 | CARD_DECLINED | Shopify Payments
+https://caroline-kate.myshopify.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://hueysburgers.myshopify.com | 2.0 | CARD_DECLINED | Shopify Payments
+https://bethanyjoyart.com | 4.0 | CARD_DECLINED | Shopify Payments
+https://juliehanandesign.myshopify.com | 2.5 | CARD_DECLINED | Shopify Payments
+https://cdbucsshop.myshopify.com | 4.99 | CARD_DECLINED | Shopify Payments
+https://ellegant-creations-llc.myshopify.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://rockcreekmetalcraft.com | 3.95 | CARD_DECLINED | Shopify Payments
+https://getdecaled.com | 4.5 | CARD_DECLINED | Shopify Payments
+https://fef690.myshopify.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://chromebattery.myshopify.com | 4.9 | CARD_DECLINED | Shopify Payments
+https://vyoletshop.com | 3.0 | CARD_DECLINED | Shopify Payments
+https://poorvalleybeefarm.com | 0.1 | CARD_DECLINED | Shopify Payments
+https://social-vocational-services.myshopify.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://korenfreel.myshopify.com | 4.0 | CARD_DECLINED | Shopify Payments
+https://chavelasonestopshop.myshopify.com | 3.27 | CARD_DECLINED | Shopify Payments
+https://adbeadsstore.com | 2.49 | CARD_DECLINED | Shopify Payments
+https://farmtablewest.com | 2.99 | CARD_DECLINED | Shopify Payments
+https://innovativemounts.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://ayagroup.com | 3.95 | CARD_DECLINED | Shopify Payments
+https://stickercafe.com | 4.95 | CARD_DECLINED | Shopify Payments
+https://hulinak.com | 3.0 | CARD_DECLINED | Shopify Payments
+https://smilepik.com | 4.99 | CARD_DECLINED | Shopify Payments
+https://miller-bros-paint.myshopify.com | 0.99 | CARD_DECLINED | Shopify Payments
+https://toilettree.myshopify.com | 4.95 | CARD_DECLINED | Shopify Payments
+https://xofetti.myshopify.com | 4.720000000000001 | CARD_DECLINED | Shopify Payments
+https://meta-app-prod-store-1.myshopify.com | 2.8099999999999996 | CARD_DECLINED | Shopify Payments
+https://azlibertysafe.com | 3.99 | CARD_DECLINED | Shopify Payments
+https://scopearound.com | 2.99 | CARD_DECLINED | Shopify Payments
+https://d6472b-47.myshopify.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://gen5-diy.myshopify.com | 0.2 | RATE_LIMITED | Shopify Payments
+https://stinkypaws.myshopify.com | 3.83 | CARD_DECLINED | Shopify Payments
+https://als-garden-and-home.myshopify.com | 2.79 | CARD_DECLINED | Shopify Payments
+https://tpgnola.com | 3.5 | CARD_DECLINED | Shopify Payments
+https://the-extra-detail.myshopify.com | 0.35 | CARD_DECLINED | Shopify Payments
+https://fresh-balls.myshopify.com | 4.99 | CARD_DECLINED | Shopify Payments
+https://dipadidoda.com | 3.95 | CARD_DECLINED | Shopify Payments
+https://forsythfabrics.myshopify.com | 2.0 | CARD_DECLINED | Shopify Payments
+https://fomato.myshopify.com | 4.14 | GENERIC_ERROR | Shopify Payments
+https://southern-anchor-ky.myshopify.com | 1.0 | CARD_DECLINED | Shopify Payments
+https://thekraftco-948.myshopify.com | 3.0 | CARD_DECLINED | Shopify Payments
+https://sharetea-everett-online.myshopify.com | 4.35 | CARD_DECLINED | Shopify Payments
+https://kathys-table3-0.myshopify.com | 3.25 | Store does not ship to this address | Shopify Payments
+https://nmtcb.myshopify.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://mitchellsicecream.myshopify.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://sp-connect.com | 4.99 | CARD_DECLINED | Shopify Payments
+https://gandhi-appliances-llc.myshopify.com | 4.99 | Store does not ship to this address | Shopify Payments
+https://the-modern-classroom-shop.myshopify.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://trendinghi.myshopify.com | 1.0 | CARD_DECLINED | Shopify Payments
+https://jacksonlakewy-store.myshopify.com | 4.99 | CARD_DECLINED | Shopify Payments
+https://maker-valley.myshopify.com | 4.0 | CARD_DECLINED | Shopify Payments
+https://stephanie-kiker-designs.myshopify.com | 4.5 | CARD_DECLINED | Shopify Payments
+https://ezautowrap.myshopify.com | 4.98 | CARD_DECLINED | Shopify Payments
+https://anxietywar.com | 2.5 | CARD_DECLINED | Shopify Payments
+https://yo-tinies.myshopify.com | 3.5 | CARD_DECLINED | Shopify Payments
+https://flowerhint.myshopify.com | 4.47 | CARD_DECLINED | Shopify Payments
+https://roco4x4.com | 3.29 | CARD_DECLINED | Shopify Payments
+https://wintercroft.myshopify.com | 2.99 | CARD_DECLINED | Shopify Payments
+https://hvrnt.com | 4.0 | CARD_DECLINED | Shopify Payments
+https://hanks-belts.myshopify.com | 3.99 | CARD_DECLINED | Shopify Payments
+https://winghometrailcamera.myshopify.com | 1.0 | CARD_DECLINED | Shopify Payments
+https://fuzed-led.myshopify.com | 2.99 | CARD_DECLINED | Shopify Payments
+https://witch-way-magazine.myshopify.com | 2.99 | CARD_DECLINED | Shopify Payments
+https://the-stadium-bc.myshopify.com | 3.38 | GENERIC_ERROR | Shopify Payments
+https://wild-herb-soap-co.myshopify.com | 3.25 | CARD_DECLINED | Shopify Payments
+https://wpw-magazine.myshopify.com | 4.95 | CARD_DECLINED | Shopify Payments
+https://winterlandinc.myshopify.com | 4.0 | CARD_DECLINED | Shopify Payments
+https://wiley-games.myshopify.com | 0.25 | CARD_DECLINED | Shopify Payments
+https://vbwhpt-pq.myshopify.com | 2.98 | CARD_DECLINED | Shopify Payments
+https://ucaiug.myshopify.com | 1.0 | CARD_DECLINED | Shopify Payments
+https://wildroseboutique.myshopify.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://vrnhxr-ub.myshopify.com | 3.0 | CARD_DECLINED | Shopify Payments
+https://vsrayj-xs.myshopify.com | 4.77 | CARD_DECLINED | Shopify Payments
+https://elittledirect.myshopify.com | 0.5 | CARD_DECLINED | Shopify Payments
+https://warner-music-b2b-shop.myshopify.com | 3.51 | CARD_DECLINED | Shopify Payments
+https://twobigblondes.myshopify.com | 0.5 | CARD_DECLINED | Shopify Payments
+https://thetastytravelers.myshopify.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://the-weave-zone.myshopify.com | 1.1800000000000002 | CARD_DECLINED | Shopify Payments
+https://thebiblerecap.myshopify.com | 1.0 | CARD_DECLINED | Shopify Payments
+https://trademarkyourschool.myshopify.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://uphs-store.myshopify.com | 1.0 | CARD_DECLINED | Shopify Payments
+https://the-lovett-school-campus-store.myshopify.com | 2.25 | CARD_DECLINED | Shopify Payments
+https://the-devil-makes-three.myshopify.com | 0.99 | CARD_DECLINED | Shopify Payments
+https://the-grapevine-boutique.myshopify.com | 3.99 | CARD_DECLINED | Shopify Payments
+https://the-glow-mgmt.myshopify.com | 1.0 | CARD_DECLINED | Shopify Payments
+https://wigscom.myshopify.com | 1.0 | CARD_DECLINED | Shopify Payments
+https://the-best-diy-plans-store.myshopify.com | 4.95 | CARD_DECLINED | Shopify Payments
+https://talawrencebooks.myshopify.com | 4.99 | CARD_DECLINED | Shopify Payments
+https://thesewingloft.myshopify.com | 1.5 | CARD_DECLINED | Shopify Payments
+https://t0gw05-1t.myshopify.com | 1.0 | CARD_DECLINED | Shopify Payments
+https://theburntraven.myshopify.com | 1.0 | CARD_DECLINED | Shopify Payments
+https://tacky-jacks.myshopify.com | 2.99 | CARD_DECLINED | Shopify Payments
+https://sytspiano.myshopify.com | 4.95 | CARD_DECLINED | Shopify Payments
+https://utopia-artistry-hoops.myshopify.com | 2.75 | CARD_DECLINED | Shopify Payments
+https://teresarubiolo.myshopify.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://stuller.myshopify.com | 0.5 | CARD_DECLINED | Shopify Payments
+https://sunrisepublishing.myshopify.com | 2.99 | CARD_DECLINED | Shopify Payments
+https://therustedcarriage.myshopify.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://st-johns-episcopal-school-spirit-store.myshopify.com | 2.0 | CARD_DECLINED | Shopify Payments
+https://simple-simon-and-company.myshopify.com | 3.95 | CARD_DECLINED | Shopify Payments
+https://suzys-sitcom-store.myshopify.com | 4.99 | CARD_DECLINED | Shopify Payments
+https://stitchesbypati.myshopify.com | 3.25 | CARD_DECLINED | Shopify Payments
+https://sipesvillevfc.myshopify.com | 5.0 | CARD_DECLINED | Shopify Payments
+https://shop-ariel-b.myshopify.com | 3.0 | CARD_DECLINED | Shopify Payments
+https://sherwin-lakeside-studio.myshopify.com | 4.99 | CARD_DECLINED | Shopify Payments
+https://spencerstation.myshopify.com | 4.76 | CARD_DECLINED | Shopify Payments
+https://simple-bundles-supply.myshopify.com | 2.5 | CARD_DECLINED | Shopify Payments
+https://seatonville-greenhouses.myshopify.com | 4.58 | CARD_DECLINED | Shopify Payments
+https://smockingbirdinc.myshopify.com | 3.0 | CARD_DECLINED | Shopify Payments
+https://seethewayisee.myshopify.com | 4.0 | CARD_DECLINED | Shopify Payments
+https://savannah-bowling-center.myshopify.com | 3.57 | CARD_DECLINED | Shopify Payments
+https://shady-side-academy-store.myshopify.com 
+https://sanddancerbooks.myshopify.com
+https://scrap-addicts.myshopify.com 
+https://sg-sleep.myshopify.com 
+https://sugar-and-spice-childrens-apparel.myshopify.com 
+https://slowsimpleseasonal.myshopify.com 
+https://savvy-frugal-mom.myshopify.com 
+https://rusticradiancems.myshopify.com
+https://reuters-bakery.myshopify.com 
+https://qjamtracks.myshopify.com 
+https://ryzeup.myshopify.com
+https://rcjwui-c2.myshopify.com
+https://qb-impact-academy.myshopify.com
+https://right-stone-4u.myshopify.com 
+https://north-georgia-still-company.myshopify.com 
+https://ok-fop.myshopify.com
+https://one-stop-stationery-supplies.myshopify.com
+https://perth-college-uniform-shop.myshopify.com
+https://pinkbirdstudio.myshopify.com 
+https://pine-cone-gift-shoppe.myshopify.com 
+https://pies-by-julie.myshopify.com
+https://overthepartytable.myshopify.com
+https://rally-sportswear.myshopify.com
+https://cherryrerun.myshopify.com
+https://dogs-are-the-boss.myshopify.com
+https://wowcentermiami.myshopify.com
+https://baby-oumulle.myshopify.com
+https://wildbounds.myshopify.com
+https://sassysipsteas.myshopify.com
+https://skincarequiz.myshopify.com
+https://plant-4-good.myshopify.com
+https://race-proven-motorsports.myshopify.com
+https://priorityautoparts2015.myshopify.com
+https://complyfoamus.myshopify.com
+https://sew-hungryhippie.myshopify.com
+https://thunderandlightningboutique.myshopify.com

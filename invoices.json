@@ -1,0 +1,24 @@
+{
+  "INV-1796400678-NQTH": {
+    "id": "INV-1796400678-NQTH",
+    "user_id": 1715777793,
+    "plan": "7",
+    "plan_name": "7",
+    "days": 1,
+    "price": "N/A",
+    "kind": "redeem",
+    "code_masked": "BOT-****Z2",
+    "created": 1796400678.55161
+  },
+  "INV-1796409228-SBWW": {
+    "id": "INV-1796409228-SBWW",
+    "user_id": 5803180946,
+    "plan": "aura",
+    "plan_name": "AURA",
+    "days": 30,
+    "price": "$25",
+    "kind": "redeem",
+    "code_masked": "BOT-****PU",
+    "created": 1796409228.137738
+  }
+}

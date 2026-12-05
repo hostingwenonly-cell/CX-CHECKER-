@@ -1,0 +1,442 @@
+[
+  {
+    "id": "HIT-1796313524496-9UTE",
+    "ts": 1796313524.4965088,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "PayFast",
+    "card": "5108750291076123|07|2028|142",
+    "outcome": "approved",
+    "message": "",
+    "raw": {
+      "errors": [
+        "Additional Card Verification Required (3DS)"
+      ]
+    }
+  },
+  {
+    "id": "HIT-1796313690889-OEST",
+    "ts": 1796313690.8920646,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "Shopify",
+    "card": "5532530028432104|07|28|980",
+    "outcome": "approved",
+    "message": "",
+    "raw": {
+      "endpoint_index": 0,
+      "CC": "5532530028432104|07|28|980",
+      "Response": "Cart add error: Post \"https://ucaiug.myshopify.com/cart/add.js\": Proxy responded with non 200 code: 407 Proxy Authentication Required",
+      "Price": "? USD",
+      "Gateway": "Shopify Payments",
+      "Site": "ucaiug.myshopify.com",
+      "Time": "5.4s"
+    }
+  },
+  {
+    "id": "HIT-1796316057755-PCE4",
+    "ts": 1796316057.7557843,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "Shopify",
+    "card": "5178058168999442|02|27|939",
+    "outcome": "approved",
+    "message": "",
+    "raw": {
+      "endpoint_index": 1,
+      "CC": "5178058168999442|02|27|939",
+      "Response": "Cart add error: Post \"https://elittledirect.myshopify.com/cart/add.js\": Proxy responded with non 200 code: 407 Proxy Authentication Required",
+      "Price": "? USD",
+      "Gateway": "Shopify Payments",
+      "Site": "elittledirect.myshopify.com",
+      "Time": "6.5s"
+    }
+  },
+  {
+    "id": "HIT-1796317370242-V2PH",
+    "ts": 1796317370.254024,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "Shopify",
+    "card": "517805******9442",
+    "outcome": "approved",
+    "message": "",
+    "raw": {
+      "endpoint_index": 2,
+      "CC": "5178058168999442|02|27|939",
+      "Response": "Cart add error: Post \"https://uprisingseeds.myshopify.com/cart/add.js\": Proxy responded with non 200 code: 407 Proxy Authentication Required",
+      "Price": "? USD",
+      "Gateway": "Shopify Payments",
+      "Site": "uprisingseeds.myshopify.com",
+      "Time": "1.0s"
+    }
+  },
+  {
+    "id": "HIT-1796317441282-PIGT",
+    "ts": 1796317441.2830536,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "Shopify",
+    "card": "517805******9442",
+    "outcome": "approved",
+    "message": "",
+    "raw": {
+      "endpoint_index": 3,
+      "CC": "5178058168999442|02|27|939",
+      "Response": "Cart add error: Post \"https://sg-sleep.myshopify.com/cart/add.js\": Proxy responded with non 200 code: 407 Proxy Authentication Required",
+      "Price": "? USD",
+      "Gateway": "Shopify Payments",
+      "Site": "sg-sleep.myshopify.com",
+      "Time": "1.8s"
+    }
+  },
+  {
+    "id": "HIT-1796319325999-9PC4",
+    "ts": 1796319326.0020368,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "Shopify",
+    "card": "517805******9442",
+    "outcome": "approved",
+    "message": "",
+    "raw": {
+      "endpoint_index": 4,
+      "CC": "5178058168999442|02|27|939",
+      "Response": "Cart add error: Post \"https://smilepik.com/cart/add.js\": Proxy responded with non 200 code: 407 Proxy Authentication Required",
+      "Price": "? USD",
+      "Gateway": "Shopify Payments",
+      "Site": "smilepik.com",
+      "Time": "0.8s"
+    }
+  },
+  {
+    "id": "HIT-1796319717838-ZDF3",
+    "ts": 1796319717.839212,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "PayFast",
+    "card": "510875******6123",
+    "outcome": "approved",
+    "message": "",
+    "raw": {
+      "errors": [
+        "The transaction was declined due to insufficient funds in your account. Please use a different card or contact your card issuer for assistance. (51)"
+      ]
+    }
+  },
+  {
+    "id": "HIT-1796321106201-V9X3",
+    "ts": 1796321106.202963,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "PayFast",
+    "card": "510875******6123",
+    "outcome": "approved",
+    "message": "",
+    "raw": null
+  },
+  {
+    "id": "HIT-1796321106210-RUAU",
+    "ts": 1796321106.2105627,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "Shopify",
+    "card": "510875******6123",
+    "outcome": "approved",
+    "message": "",
+    "raw": null
+  },
+  {
+    "id": "HIT-1796321591345-OC82",
+    "ts": 1796321591.345842,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "Shopify",
+    "card": "510875******6123",
+    "outcome": "approved",
+    "message": "",
+    "raw": {
+      "endpoint_index": 6,
+      "CC": "5108750291076123|07|2028|142",
+      "Response": "Cart add error: Post \"https://theartofsoccer.shop/cart/add.js\": Proxy responded with non 200 code: 407 Proxy Authentication Required",
+      "Price": "? USD",
+      "Gateway": "Shopify Payments",
+      "Site": "theartofsoccer.shop",
+      "Time": "1.3s"
+    }
+  },
+  {
+    "id": "HIT-1796321614373-C67S",
+    "ts": 1796321614.3740869,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "Shopify",
+    "card": "517805******1511",
+    "outcome": "approved",
+    "message": "",
+    "raw": {
+      "endpoint_index": 7,
+      "CC": "5178058437141511|11|2028|844",
+      "Response": "Cart add error: Post \"https://bjornqorn.myshopify.com/cart/add.js\": Proxy responded with non 200 code: 407 Proxy Authentication Required",
+      "Price": "? USD",
+      "Gateway": "Shopify Payments",
+      "Site": "bjornqorn.myshopify.com",
+      "Time": "1.2s"
+    }
+  },
+  {
+    "id": "HIT-1796321630565-8UMO",
+    "ts": 1796321630.5658329,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "Shopify",
+    "card": "517804******1511",
+    "outcome": "approved",
+    "message": "",
+    "raw": {
+      "endpoint_index": 0,
+      "CC": "5178048437141511|11|2028|844",
+      "Response": "Cart add error: Post \"https://sp-connect.com/cart/add.js\": Proxy responded with non 200 code: 407 Proxy Authentication Required",
+      "Price": "? USD",
+      "Gateway": "Shopify Payments",
+      "Site": "sp-connect.com",
+      "Time": "2.4s"
+    }
+  },
+  {
+    "id": "HIT-1796321664953-1SGF",
+    "ts": 1796321664.9540248,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "Shopify",
+    "card": "515676******7109",
+    "outcome": "approved",
+    "message": "",
+    "raw": {
+      "endpoint_index": 1,
+      "CC": "5156768092987109|05|2027|134",
+      "Response": "Cart add error: Post \"https://gadsdenandculpeper.com/cart/add.js\": Proxy responded with non 200 code: 407 Proxy Authentication Required",
+      "Price": "? USD",
+      "Gateway": "Shopify Payments",
+      "Site": "gadsdenandculpeper.com",
+      "Time": "2.3s"
+    }
+  },
+  {
+    "id": "HIT-1796322449385-EC4K",
+    "ts": 1796322449.387423,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "Shopify",
+    "card": "515676***************7134",
+    "outcome": "approved",
+    "message": "",
+    "raw": {
+      "CC": "5156768092987109|05|2027|134",
+      "Response": "Cart add error: Post \"https://nova-evo.myshopify.com/cart/add.js\": Proxy responded with non 200 code: 407 Proxy Authentication Required",
+      "Price": "? USD",
+      "Gateway": "Shopify Payments",
+      "Site": "nova-evo.myshopify.com",
+      "Time": "1.8s"
+    }
+  },
+  {
+    "id": "HIT-1796322665889-BF6P",
+    "ts": 1796322665.8910754,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "Shopify",
+    "card": "515676******7109",
+    "outcome": "approved",
+    "message": "",
+    "raw": {
+      "endpoint_index": 3,
+      "CC": "5156768092987109|05|2027|134",
+      "Response": "Cart add error: Post \"https://wigscom.myshopify.com/cart/add.js\": Proxy responded with non 200 code: 407 Proxy Authentication Required",
+      "Price": "? USD",
+      "Gateway": "Shopify Payments",
+      "Site": "wigscom.myshopify.com",
+      "Time": "1.5s"
+    }
+  },
+  {
+    "id": "HIT-1796400543460-BK8J",
+    "ts": 1796400543.460925,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "Shopify 2.0",
+    "card": "517805******4527|12|2028|***",
+    "outcome": "charged",
+    "message": "No response",
+    "raw": {
+      "Approved": "True",
+      "CC": "5178057522674527|12|2028|245",
+      "Charged": "False",
+      "Currency": "USD",
+      "Gate": "Shopify Payments",
+      "Price": "1.00 USD",
+      "Receipt": "",
+      "Response": "INSUFFICIENT_FUNDS",
+      "Time": "10.6s"
+    }
+  },
+  {
+    "id": "HIT-1796403109817-DDUE",
+    "ts": 1796403109.8228905,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "Shopify 2.0",
+    "card": "515676******6357|04|27|***",
+    "outcome": "charged",
+    "message": "No response",
+    "raw": {
+      "Approved": "False",
+      "CC": "5156768903316357|04|27|746",
+      "Charged": "False",
+      "Currency": "USD",
+      "Gate": "Shopify Payments",
+      "Price": "0.98 USD",
+      "Receipt": "",
+      "Response": "Order subtotal is less than the $6.00 minimum. Upd",
+      "Time": "8.0s"
+    }
+  },
+  {
+    "id": "HIT-1796403280782-GENK",
+    "ts": 1796403280.830633,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "PayFast",
+    "card": "515676******6357|04|27|***",
+    "outcome": "approved",
+    "message": "",
+    "raw": {
+      "errors": [
+        "Additional Card Verification Required (3DS)"
+      ]
+    }
+  },
+  {
+    "id": "HIT-1796403962111-2E91",
+    "ts": 1796403962.1165366,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "Shopify 2.0",
+    "card": "517805******9575|05|27|***",
+    "outcome": "charged",
+    "message": "No response",
+    "raw": {
+      "Approved": "True",
+      "CC": "5178057752769575|05|27|565",
+      "Charged": "True",
+      "Currency": "USD",
+      "Gate": "Shopify Payments",
+      "Price": "1.05 USD",
+      "Receipt": "https://eblshops.myshopify.com/checkouts/sessions/checkout-completion/redirect?_t=AQABYuUk9fh5MO6cMdIBqI-iAfsivLfdMxVdynALzoCy2uLN_LNABMqCiml99Gg7_M5wzEYlw2WGLr1lHtLaApQGQLHTqxtAbRQgsEfYm6-aIlVFYvJIoyqMecJHdb63VNC0B5mIvJy-x6MKoIcI7gnGLejWBkFVxEQ2waOUV3nqaUlPKJKZJHKjm5e0u4aihaQfDFGe6mj2qDyVee77z30gtFagW70d-3_WBx2i6-2ZLhK5alyy7jJ0s9Sh0r_77YK6svR2xvR0PpIY5WUb1KJ8c2t0-I1A8puWdzw3zXc",
+      "Response": "ORDER_PLACED",
+      "Time": "12.0s"
+    }
+  },
+  {
+    "id": "HIT-1796407492893-8VTQ",
+    "ts": 1796407492.8973398,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "Shopify 2.0",
+    "card": "515676******4728|08|27|***",
+    "outcome": "approved",
+    "message": "INCORRECT_ZIP",
+    "raw": {
+      "Approved": "True",
+      "CC": "5156768670394728|08|27|076",
+      "Charged": "False",
+      "Currency": "USD",
+      "Gate": "Shopify Payments",
+      "Price": "1.00 USD",
+      "Receipt": "",
+      "Response": "INCORRECT_ZIP",
+      "Time": "9.1s"
+    }
+  },
+  {
+    "id": "HIT-1796407549356-JJET",
+    "ts": 1796407549.3572214,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "Shopify 2.0",
+    "card": "515676******4979|04|28|***",
+    "outcome": "approved",
+    "message": "FRAUD_SUSPECTED",
+    "raw": {
+      "Approved": "True",
+      "CC": "5156769660274979|04|28|131",
+      "Charged": "False",
+      "Currency": "USD",
+      "Gate": "Shopify Payments",
+      "Price": "0.98 USD",
+      "Receipt": "",
+      "Response": "FRAUD_SUSPECTED",
+      "Time": "13.2s"
+    }
+  },
+  {
+    "id": "HIT-1796410110973-ZUUS",
+    "ts": 1796410110.974047,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "PayFast",
+    "card": "510875******6123|07|2028|***",
+    "outcome": "approved",
+    "message": "",
+    "raw": {
+      "errors": [
+        "Additional Card Verification Required (3DS)"
+      ]
+    }
+  },
+  {
+    "id": "HIT-1796480853578-31NN",
+    "ts": 1796480853.5784657,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "Stripe (ForeChrist)",
+    "card": "601101******0688|11|2029|***",
+    "outcome": "approved",
+    "message": "Incorrect CVC",
+    "raw": {
+      "stripe_pm": "pm_1UjJvjRxAfihbegmZ...",
+      "status_code": 200,
+      "donation_id": ""
+    }
+  },
+  {
+    "id": "HIT-1796489623176-YJWO",
+    "ts": 1796489623.1767988,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "Stripe (ForeChrist)",
+    "card": "517805******5644|12|29|***",
+    "outcome": "approved",
+    "message": "Incorrect CVC",
+    "raw": {
+      "stripe_pm": "pm_1UjMDORxAfihbegmI...",
+      "status_code": 200,
+      "donation_id": ""
+    }
+  },
+  {
+    "id": "HIT-1796490435204-ML7D",
+    "ts": 1796490435.2041836,
+    "user_id": 8685134338,
+    "username": "Its_chirag_real",
+    "gate": "Stripe (ForeChrist)",
+    "card": "517805******5644|12|29|***",
+    "outcome": "approved",
+    "message": "Incorrect CVC",
+    "raw": {
+      "stripe_pm": "pm_1UjMQURxAfihbegmL...",
+      "status_code": 200,
+      "donation_id": ""
+    }
+  }
+]

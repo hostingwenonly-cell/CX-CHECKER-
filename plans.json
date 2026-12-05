@@ -1,0 +1,30 @@
+{
+  "pro": {
+    "name": "PRO",
+    "days": 7,
+    "price": "$10",
+    "credits": "13,000",
+    "stock": -1
+  },
+  "elite": {
+    "name": "ELITE",
+    "days": 15,
+    "price": "$15",
+    "credits": "23,000",
+    "stock": -1
+  },
+  "aura": {
+    "name": "AURA",
+    "days": 30,
+    "price": "$25",
+    "credits": "43,000",
+    "stock": -1
+  },
+  "root": {
+    "name": "ROOT",
+    "days": 60,
+    "price": "$50",
+    "credits": "100,000",
+    "stock": -1
+  }
+}

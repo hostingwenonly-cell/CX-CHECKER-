@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+bot_db.json
+hits.json
+mass_*.txt
+codes_*.txt
+.env
+*.session
