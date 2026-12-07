@@ -20,5 +20,137 @@
     "kind": "redeem",
     "code_masked": "BOT-****PU",
     "created": 1796409228.137738
+  },
+  "INV-1796584385-QIIR": {
+    "id": "INV-1796584385-QIIR",
+    "user_id": 7053462748,
+    "plan": "aura",
+    "plan_name": "AURA",
+    "days": 30,
+    "price": "$25",
+    "kind": "redeem",
+    "code_masked": "BOT-****JV",
+    "created": 1796584385.4110465
+  },
+  "INV-1796584529-TXI2": {
+    "id": "INV-1796584529-TXI2",
+    "user_id": 1451422178,
+    "plan": "aura",
+    "plan_name": "AURA",
+    "days": 30,
+    "price": "$25",
+    "kind": "redeem",
+    "code_masked": "BOT-****5I",
+    "created": 1796584529.421058
+  },
+  "INV-1796650994-0VU3": {
+    "id": "INV-1796650994-0VU3",
+    "user_id": 1709435549,
+    "plan": "pro",
+    "plan_name": "PRO",
+    "days": 7,
+    "price": "$10",
+    "kind": "redeem",
+    "code_masked": "BOT-****5N",
+    "created": 1796650994.3031843
+  },
+  "INV-1796651128-5759": {
+    "id": "INV-1796651128-5759",
+    "user_id": 7814400733,
+    "plan": "pro",
+    "plan_name": "PRO",
+    "days": 7,
+    "price": "$10",
+    "kind": "redeem",
+    "code_masked": "BOT-****SI",
+    "created": 1796651128.264313
+  },
+  "INV-1796651273-8I3W": {
+    "id": "INV-1796651273-8I3W",
+    "user_id": 5521643509,
+    "plan": "pro",
+    "plan_name": "PRO",
+    "days": 7,
+    "price": "$10",
+    "kind": "redeem",
+    "code_masked": "BOT-****LE",
+    "created": 1796651273.5209467
+  },
+  "INV-1796651306-MDJD": {
+    "id": "INV-1796651306-MDJD",
+    "user_id": 1824260560,
+    "plan": "pro",
+    "plan_name": "PRO",
+    "days": 7,
+    "price": "$10",
+    "kind": "redeem",
+    "code_masked": "BOT-****ZT",
+    "created": 1796651306.816488
+  },
+  "INV-1796651354-1PXM": {
+    "id": "INV-1796651354-1PXM",
+    "user_id": 8227965016,
+    "plan": "pro",
+    "plan_name": "PRO",
+    "days": 7,
+    "price": "$10",
+    "kind": "redeem",
+    "code_masked": "BOT-****24",
+    "created": 1796651354.9576232
+  },
+  "INV-1796651369-5X7O": {
+    "id": "INV-1796651369-5X7O",
+    "user_id": 8227965016,
+    "plan": "pro",
+    "plan_name": "PRO",
+    "days": 7,
+    "price": "$10",
+    "kind": "redeem",
+    "code_masked": "BOT-****V2",
+    "created": 1796651369.6745372
+  },
+  "INV-1796651408-KBZL": {
+    "id": "INV-1796651408-KBZL",
+    "user_id": 8227965016,
+    "plan": "pro",
+    "plan_name": "PRO",
+    "days": 7,
+    "price": "$10",
+    "kind": "redeem",
+    "code_masked": "BOT-****ZW",
+    "created": 1796651408.5584917
+  },
+  "INV-1796651430-OQ4G": {
+    "id": "INV-1796651430-OQ4G",
+    "user_id": 8227965016,
+    "plan": "pro",
+    "plan_name": "PRO",
+    "days": 7,
+    "price": "$10",
+    "kind": "redeem",
+    "code_masked": "BOT-****BP",
+    "created": 1796651430.3322706
+  },
+  "INV-1796651475-751E": {
+    "id": "INV-1796651475-751E",
+    "user_id": 8227965016,
+    "plan": "pro",
+    "plan_name": "PRO",
+    "days": 7,
+    "price": "$10",
+    "kind": "redeem",
+    "code_masked": "BOT-****8K",
+    "created": 1796651475.6227088
+  },
+  "INV-1796653358-PBY1": {
+    "id": "INV-1796653358-PBY1",
+    "user_id": 7205267248,
+    "plan": "pro",
+    "plan_name": "PRO",
+    "days": 7,
+    "price": "$10",
+    "kind": "redeem",
+    "code_masked": "BOT-****TZ",
+    "created": 1796653358.7778175
   }
 }

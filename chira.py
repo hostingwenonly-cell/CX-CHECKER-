@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 CX CHECKER — FULL FINAL BOT
-+ exact premium strings, plan vs credit logic, full invoice, new verify group.
++ Fixed verify wiring + extra APPROVED substrings
 """
 import os, sys, json, re, time, random, string, asyncio, aiohttp, traceback, threading, concurrent.futures
 import logging
@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import systems
 import logs_system
+import verify_system
 
 try: import proxy_checker
 except ImportError: proxy_checker = None
@@ -56,15 +57,14 @@ except ImportError: PAYPAL_PY = None
 BOT_TOKEN = "9178689457:AAGXK5I5FZDtSZ9PN5hBDSS-QWf29c_eFro"
 
 OWNER_ID = 8685134338
-ADMIN_IDS = {8685134338, 7814400733}
+ADMIN_IDS = {8685134338}
 SUB_ADMIN_IDS = {1715777793, 8502412301, 8952038376, 7814400733}
 
-# ── Chats ────────────────────────────────────────────────────────────────
-FEEDBACK_CHANNEL_ID = -1004414183012  # Feedback only
-CARD_GROUP_ID       = -1003833027281  # All logs + cards
-LOG_GROUP_ID        = -1003833027281  # Logs
-CHARGED_GROUP_ID    = -1003995538850  # Charged only (non-owner)
-LOG_CHANNEL_ID      = FEEDBACK_CHANNEL_ID  # Backwards compat
+FEEDBACK_CHANNEL_ID = -1004414183012
+CARD_GROUP_ID       = -1003833027281
+LOG_GROUP_ID        = -1003833027281
+CHARGED_GROUP_ID    = -1003995538850
+LOG_CHANNEL_ID      = FEEDBACK_CHANNEL_ID
 
 AUTOSTRIPE_BASE = "https://wiardsclub.onrender.com/gateway=autostripe/key=wizard"
 SK_BASE = ("https://skbased.stormx.pw/skbased?key=Darkboy"
@@ -85,15 +85,16 @@ BUY_CONTACT = "@its_chirag_real"
 WELCOME_IMG = "cxx.jpg"
 BIN_API = "https://bins.antipublic.cc/bins/{bin}"
 
-VERIFY_CHANNEL_ID = FEEDBACK_CHANNEL_ID
-VERIFY_GROUP_ID   = -1003833027281
-VERIFY_CHANNEL_URL = "https://t.me/kaeledge"
-VERIFY_GROUP_URL   = "https://t.me/Blacklistedcarder0"
-
 APPROVED_SUBSTRINGS = [
     "payments_credit_card_base_expired",
     "order subtotal is less than the $6.00 minimum.",
     "delivery_delivery_line_detail_changed",
+    # Newly added per your screenshot:
+    "payments_credit_card_brand_not_supported",
+    "payments_credit_card_verification_value_invalid_fo",
+    "invalid_purchase_type",
+    "processing_error",
+    "validation_custom"
 ]
 
 DEFAULT_PG_NUMBER = "9242899256"
@@ -296,8 +297,6 @@ async def safe_edit(msg, text, **kwargs):
         print(f"[EDIT_ERR] {e}"); return None
 
 
-# BUTTONS: Telegram does NOT support <tg-emoji> in inline button text.
-# It will show the raw HTML. So we ONLY use plain unicode in the label.
 def btn_primary(text, **kw):
     return InlineKeyboardButton(f"💎 {text}", **kw)
 def btn_success(text, **kw):
@@ -432,15 +431,14 @@ def add_credits(uid, amount):
         u = user_cfg(uid); u["credits"] = int(u.get("credits", 0)) + int(amount)
         save_user(uid, u); return u["credits"]
 
-# Logic: Plan = unlimited. No Plan = Spend 1 Credit per check. No Plan + No Credits = Error.
 def spend_credit(uid):
     if is_admin(uid): return True
     with _DB_LOCK:
         u = user_cfg(uid)
         if has_active_plan(uid):
-            return True # Plan active, don't spend credit
+            return True
         cur = int(u.get("credits", 0))
-        if cur <= 0: return False # No plan, no credits
+        if cur <= 0: return False
         u["credits"] = cur - 1; save_user(uid, u); return True
 
 
@@ -812,57 +810,8 @@ def _format_hit_card(gate, card, r, bin_data, username, uid, admin_view=False):
     )
 
 
-async def _is_member(ctx, chat_id, user_id):
-    try:
-        m = await ctx.bot.get_chat_member(chat_id, user_id)
-        return getattr(m, "status", "") in ("member", "administrator", "creator")
-    except Exception as e:
-        print(f"[VERIFY_ERR {chat_id}] {e}"); return True
-
-
-def _verify_kb():
-    return InlineKeyboardMarkup([
-        [InlineKeyboardButton("📢 Join Channel", url=VERIFY_CHANNEL_URL)],
-        [InlineKeyboardButton("👥 Join Group", url=VERIFY_GROUP_URL)],
-        [InlineKeyboardButton("✅ Verified — Continue", callback_data="verify_check")],
-    ])
-
-
-def _verify_msg():
-    return (
-        '<tg-emoji emoji-id="6174632717750115359">❓</tg-emoji> <b>Aᴄᴄᴇss Rᴇsᴛʀɪᴄᴛᴇᴅ</b>\n'
-        '<tg-emoji emoji-id="5116151848855667552">🚫</tg-emoji>\n\n'
-        '<tg-emoji emoji-id="6124902618574625426">👑</tg-emoji> <b>Tᴏ Usᴇ Tʜɪs Bᴏᴛ Yᴏᴜ Mᴜsᴛ Bᴇ Nᴇᴇᴅ ᴛᴏ Jᴏɪɴ Oᴜʀ </b>\n'
-        '<b>Cʜᴀɴɴᴇʟ & Gʀᴏᴜᴘ Cʜᴀᴛ.</b>\n\n'
-        '<tg-emoji emoji-id="4904845878868575100">😇</tg-emoji> <b>Cʟɪᴄᴋ Vᴇʀɪғʏ Aғᴛᴇʀ Jᴏɪɴɪɴɢ.</b>'
-    )
-
-
-async def _verify_user(update, ctx):
-    u = update.effective_user
-    if is_admin(u.id): return True
-    a = await _is_member(ctx, VERIFY_CHANNEL_ID, u.id)
-    b = await _is_member(ctx, VERIFY_GROUP_ID, u.id)
-    if a and b:
-        set_verified(u.id, True); return True
-    return False
-
-
-async def cb_verify(update, ctx):
-    q = update.callback_query; await q.answer()
-    ok = await _verify_user(update, ctx)
-    if ok:
-        try:
-            await q.message.edit_text(
-                f"{E_('check')} <b><i>Verified!</i></b>\n<i>Send /start to continue.</i>",
-                parse_mode="HTML")
-        except Exception: pass
-    else:
-        try:
-            await q.message.edit_text(_verify_msg(), parse_mode="HTML",
-                                      reply_markup=_verify_kb(),
-                                      disable_web_page_preview=True)
-        except Exception: pass
+async def _require_verified(update, ctx):
+    return await verify_system.require_verified(update, ctx, safe_send)
 
 
 NO_PLAN_MSG = (
@@ -976,17 +925,6 @@ def _help_text():
         "━━━━━━━━━━━━━━━━━━━━\n"
         f"{E_('OWNER')} <b><i>Admin:</i></b> /admin · /giftcredits · /giftplan · /mention · /warn · /ban · /unban · /banned"
     )
-
-
-async def _require_verified(update, ctx):
-    u = update.effective_user
-    if is_admin(u.id): return True
-    if is_verified(u.id): return True
-    ok = await _verify_user(update, ctx)
-    if ok: return True
-    await safe_send(update.message, _verify_msg(), parse_mode="HTML",
-                    reply_markup=_verify_kb(), disable_web_page_preview=True)
-    return False
 
 
 async def cmd_start(update, ctx):
@@ -1389,7 +1327,6 @@ async def _do_check(update, ctx, runner, title, cmd_name):
         if s in msg_low:
             res["outcome"] = "approved"; break
 
-    # Spend credit logic: if no active plan, requires and spends credit.
     if not spend_credit(uid):
          return await safe_edit(status, NO_CREDIT_MSG, parse_mode="HTML")
 
@@ -1558,16 +1495,13 @@ async def _do_mass(update, ctx, runner, title, gate_key):
             f"<i>You sent:</i> <code>{len(cards)}</code>",
             parse_mode="HTML")
     
-    # Bulk spend logic
     if not has_active_plan(uid):
-        # If no plan, check if they have enough credits for the whole batch
         if get_credits(uid) < len(cards):
             return await safe_send(update.message,
                 f"{E_('stop')} <b><i>Not Enough Credits</i></b>\n"
                 f"<i>Need:</i> <code>{len(cards)}</code> | <i>Have:</i> <code>{get_credits(uid)}</code>\n"
                 f"{E_('gift')} <b>Buy:</b> {BUY_CONTACT}", parse_mode="HTML")
         
-        # Deduct credits upfront
         with _DB_LOCK:
             u = user_cfg(uid)
             u["credits"] = max(0, int(u.get("credits", 0)) - len(cards))
@@ -2209,7 +2143,10 @@ def main():
 
     app.add_handler(CallbackQueryHandler(cb_start, pattern="^start_"))
     app.add_handler(CallbackQueryHandler(admin_callback, pattern="^(adm_|toggle_gate_)"))
-    app.add_handler(CallbackQueryHandler(cb_verify, pattern="^verify_check$"))
+    
+    # Wire verify callback
+    app.add_handler(CallbackQueryHandler(verify_system.cb_verify, pattern="^verify_check$"))
+    
     try:
         from mass_checker import cb_mass_stop
         app.add_handler(CallbackQueryHandler(cb_mass_stop, pattern="^massstop_"))

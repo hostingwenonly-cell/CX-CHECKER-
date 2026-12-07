@@ -139,5 +139,143 @@
     "target_user": null,
     "created": 1796408940.9635465,
     "used_at": 1796409228.0736387
+  },
+  "BOT-S09N3NFAJV": {
+    "plan": "aura",
+    "days": 1,
+    "hours": 1,
+    "amount": 0,
+    "used_by": 7053462748,
+    "target_user": null,
+    "created": 1796584236.2878802,
+    "used_at": 1796584385.3635826
+  },
+  "BOT-UNR5I7SO5I": {
+    "plan": "aura",
+    "days": 1,
+    "hours": 1,
+    "amount": 0,
+    "used_by": 1451422178,
+    "target_user": null,
+    "created": 1796584440.3898711,
+    "used_at": 1796584529.35889
+  },
+  "BOT-DL6X11UZ2X": {
+    "plan": "aura",
+    "days": 1,
+    "hours": 1,
+    "amount": 0,
+    "used_by": null,
+    "target_user": null,
+    "created": 1796584440.3899398
+  },
+  "BOT-AMVSBB425N": {
+    "plan": "pro",
+    "days": 3,
+    "hours": 0,
+    "amount": 0,
+    "used_by": 1709435549,
+    "target_user": null,
+    "created": 1796650950.4015994,
+    "used_at": 1796650994.2612944
+  },
+  "BOT-1QHED1GZZT": {
+    "plan": "pro",
+    "days": 3,
+    "hours": 0,
+    "amount": 0,
+    "used_by": 1824260560,
+    "target_user": null,
+    "created": 1796650950.4018488,
+    "used_at": 1796651306.6009407
+  },
+  "BOT-1GY3UHL7J6": {
+    "plan": "pro",
+    "days": 3,
+    "hours": 0,
+    "amount": 0,
+    "used_by": null,
+    "target_user": null,
+    "created": 1796650950.4019022
+  },
+  "BOT-QEHN3BXBLE": {
+    "plan": "pro",
+    "days": 3,
+    "hours": 0,
+    "amount": 0,
+    "used_by": 5521643509,
+    "target_user": null,
+    "created": 1796650950.401946,
+    "used_at": 1796651273.4449134
+  },
+  "BOT-QEXW6JOO8K": {
+    "plan": "pro",
+    "days": 3,
+    "hours": 0,
+    "amount": 0,
+    "used_by": 8227965016,
+    "target_user": null,
+    "created": 1796650950.4019904,
+    "used_at": 1796651475.5151477
+  },
+  "BOT-CPQ8VKY5SI": {
+    "plan": "pro",
+    "days": 3,
+    "hours": 0,
+    "amount": 0,
+    "used_by": 7814400733,
+    "target_user": null,
+    "created": 1796650950.4021459,
+    "used_at": 1796651128.1986082
+  },
+  "BOT-H9S4TPFH24": {
+    "plan": "pro",
+    "days": 3,
+    "hours": 0,
+    "amount": 0,
+    "used_by": 8227965016,
+    "target_user": null,
+    "created": 1796650950.402195,
+    "used_at": 1796651354.9011812
+  },
+  "BOT-95CQHG22BP": {
+    "plan": "pro",
+    "days": 3,
+    "hours": 0,
+    "amount": 0,
+    "used_by": 8227965016,
+    "target_user": null,
+    "created": 1796650950.4022386,
+    "used_at": 1796651430.2546058
+  },
+  "BOT-SQ2PGJMUV2": {
+    "plan": "pro",
+    "days": 3,
+    "hours": 0,
+    "amount": 0,
+    "used_by": 8227965016,
+    "target_user": null,
+    "created": 1796650950.4022813,
+    "used_at": 1796651369.5436437
+  },
+  "BOT-SQ2TLM5UZW": {
+    "plan": "pro",
+    "days": 3,
+    "hours": 0,
+    "amount": 0,
+    "used_by": 8227965016,
+    "target_user": null,
+    "created": 1796650950.402324,
+    "used_at": 1796651408.3775818
+  },
+  "BOT-J5JMBR1KTZ": {
+    "plan": "pro",
+    "days": 3,
+    "hours": 0,
+    "amount": 0,
+    "used_by": 7205267248,
+    "target_user": null,
+    "created": 1796653274.6478217,
+    "used_at": 1796653358.7057557
   }
 }
