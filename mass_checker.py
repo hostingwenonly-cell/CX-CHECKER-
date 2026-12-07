@@ -1,237 +1,354 @@
-# mass_checker.py — per-card timeout + silent owner file
-import asyncio, os, time
-from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
-from telegram.ext import ContextTypes
-import logs_system
-import owner_hits
+#!/usr/bin/env python3
+"""
+mass_checker.py — Mass card checker for chira.py
+Provides: run_mass(), cb_mass_stop(), MASS_SESSIONS
 
-_CANCEL_FLAGS = {}
-PER_CARD_TIMEOUT = 45
-CONCURRENCY = 5
-PROGRESS_THROTTLE = 1.2
+Compatible with chira.py:
+    - Called from _do_mass: MASS.run_mass(update, ctx, gate_key, runner, title, cards, is_admin)
+    - Stop callback: MASS.cb_mass_stop (pattern: ^massstop_)
+"""
+import asyncio
+import os
+import time
+import random
+import string
+from datetime import datetime
 
-APPROVED_SUBSTRINGS = [
-    "payments_credit_card_base_expired",
-    "order subtotal is less than the $6.00 minimum.",
-    "delivery_delivery_line_detail_changed",
-    "payments_credit_card_brand_not_supported",
-    "payments_credit_card_verification_value_invalid_fo",
-    "invalid_purchase_type",
-    "processing_error",
-    "validation_custom"
-]
+# ── Lazy chira import — circular avoid ──
+def _cx():
+    import chira as cx
+    return cx
 
-def _kb_stop(gate):
-    return InlineKeyboardMarkup([[
-        InlineKeyboardButton("🛑 Stop", callback_data=f"massstop_{gate}")
-    ]])
 
-def _kb_none():
-    return InlineKeyboardMarkup([])
+MASS_SESSIONS = {}       # msg_id -> session dict
+MASS_SEM_USER = 5         # concurrent for normal users
+MASS_SEM_ADMIN = 10       # concurrent for admins
+PROGRESS_EVERY = 3        # update progress every N cards
 
-def _is_cancelled(chat_id):
-    return _CANCEL_FLAGS.get(chat_id, False)
 
-async def cb_mass_stop(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
-    q = update.callback_query
-    _CANCEL_FLAGS[q.message.chat.id] = True
+# ══════════════════════════════════════════════════════════════════════
+# MAIN ENTRY — called from chira._do_mass
+# ══════════════════════════════════════════════════════════════════════
+async def run_mass(update, ctx, gate_key, runner, title, cards, is_admin=False):
+    cx = _cx()
+    uid = update.effective_user.id
+    username = update.effective_user.username or ""
+    chat_id = update.effective_chat.id
+    total = len(cards)
+
+    # initial progress message
+    session = {
+        "msg_id": None,
+        "chat_id": chat_id,
+        "gate_key": gate_key,
+        "title": title,
+        "cards": cards,
+        "total": total,
+        "uid": uid,
+        "username": username,
+        "is_admin": is_admin,
+        "done": 0,
+        "charged": [],
+        "approved": [],
+        "declined": 0,
+        "errors": 0,
+        "start_time": time.time(),
+        "stop": False,
+        "finished": False,
+        "last_progress_edit": 0,
+    }
+
+    status_msg = await cx.safe_send(
+        update.message,
+        _progress_text(cx, session),
+        parse_mode="HTML",
+        reply_markup=_stop_kb(cx, session),
+        disable_web_page_preview=True
+    )
+    if not status_msg:
+        return
+    session["msg_id"] = status_msg.message_id
+    MASS_SESSIONS[status_msg.message_id] = session
+
+    sem = asyncio.Semaphore(MASS_SEM_ADMIN if is_admin else MASS_SEM_USER)
+    lock = asyncio.Lock()
+
+    async def _one(card):
+        if session["stop"]:
+            return
+        async with sem:
+            if session["stop"]:
+                return
+            try:
+                res = await runner(uid, card)
+                if not isinstance(res, dict):
+                    res = {"outcome": "error", "message": "invalid", "card": card}
+                res.setdefault("card", card)
+                # extra approved substrings check
+                msg_low = str(res.get("message") or "").lower()
+                for s in cx.APPROVED_SUBSTRINGS:
+                    if s in msg_low:
+                        res["outcome"] = "approved"
+                        break
+            except Exception as e:
+                res = {"outcome": "error", "message": str(e)[:120], "card": card}
+
+            # update counters
+            async with lock:
+                session["done"] += 1
+                outcome = (res.get("outcome") or "").lower()
+                if outcome == "charged":
+                    session["charged"].append(res)
+                elif outcome == "approved":
+                    session["approved"].append(res)
+                elif outcome == "declined":
+                    session["declined"] += 1
+                else:
+                    session["errors"] += 1
+
+                # progress update (throttled)
+                now = time.time()
+                if (session["done"] % PROGRESS_EVERY == 0 or
+                        session["done"] == session["total"] or
+                        now - session["last_progress_edit"] > 4):
+                    session["last_progress_edit"] = now
+                    try:
+                        await cx.safe_edit(
+                            status_msg,
+                            _progress_text(cx, session),
+                            parse_mode="HTML",
+                            reply_markup=_stop_kb(cx, session),
+                            disable_web_page_preview=True
+                        )
+                    except Exception:
+                        pass
+
+            # log hits immediately
+            if outcome in ("charged", "approved"):
+                try:
+                    masked = cx.logs_system.mask_card(card)
+                except Exception:
+                    masked = card
+                try:
+                    cx.record_hit(uid, username, title, masked, outcome,
+                                  res.get("message", ""), res.get("raw_response"))
+                except Exception as e:
+                    print(f"[MASS_REC_HIT_ERR] {e}")
+                try:
+                    await cx.log_hit(ctx, title, card, outcome,
+                                     res.get("message", ""), uid, username,
+                                     amount=res.get("amount") or res.get("amount_inr"))
+                except Exception as e:
+                    print(f"[MASS_LOG_HIT_ERR] {e}")
+                try:
+                    if hasattr(cx, "owner_hits") and cx.owner_hits:
+                        await cx.owner_hits.send_single_hit_file(
+                            ctx, title, card, outcome, res.get("message", ""),
+                            res.get("amount"), uid
+                        )
+                except Exception as e:
+                    print(f"[MASS_OWNER_HIT_ERR] {e}")
+
+    tasks = [asyncio.create_task(_one(c)) for c in cards]
+    await asyncio.gather(*tasks, return_exceptions=True)
+
+    session["finished"] = True
+    await _send_final(cx, ctx, session, status_msg)
+    # cleanup after 10 min
+    asyncio.create_task(_cleanup_later(session["msg_id"], 600))
+
+
+# ══════════════════════════════════════════════════════════════════════
+# PROGRESS / FINAL MESSAGES
+# ══════════════════════════════════════════════════════════════════════
+def _progress_text(cx, session):
+    elapsed = time.time() - session["start_time"]
+    m, s = int(elapsed // 60), int(elapsed % 60)
+    elapsed_str = f"{m}m {s}s" if m > 0 else f"{s}s"
+    total = session["total"]
+    done = session["done"]
+    pct = int((done / total) * 100) if total else 0
+
+    if session["stop"]:
+        status = f"{cx.E_('stop')} <b>STOPPING</b>"
+    elif session["finished"]:
+        status = f"{cx.E_('check')} <b>FINISHED</b>"
+    else:
+        status = f"{cx.E_('loading')} <b>RUNNING</b>"
+
+    return (
+        f"{cx.E_('chart')} <b><i>MASS — {cx.esc(session['title'])}</i></b>\n"
+        "━━━━━━━━━━━━━━━━━━━━\n"
+        f"{status}\n"
+        f"{cx.E_('bolt')} <b>Progress:</b> <i>{done}/{total}</i> ({pct}%)\n"
+        f"{cx.E_('hourglass')} <b>Elapsed:</b> <i>{elapsed_str}</i>\n"
+        "━━━━━━━━━━━━━━━━━━━━\n"
+        f"{cx.E_('fire')} <b>Charged:</b> <i>{len(session['charged'])}</i>\n"
+        f"{cx.E_('check')} <b>Approved:</b> <i>{len(session['approved'])}</i>\n"
+        f"{cx.E_('cross')} <b>Declined:</b> <i>{session['declined']}</i>\n"
+        f"{cx.E_('warn')} <b>Errors:</b> <i>{session['errors']}</i>\n"
+        "━━━━━━━━━━━━━━━━━━━━"
+    )
+
+
+def _stop_kb(cx, session):
+    if session["finished"] or session["stop"]:
+        return None
     try:
-        await q.answer("Stop requested — finishing current cards...")
+        return cx.InlineKeyboardMarkup([
+            [cx.InlineKeyboardButton(
+                "🛑 Stop Mass",
+                callback_data=f"massstop_{session['msg_id']}"
+            )]
+        ])
+    except Exception:
+        return None
+
+
+async def _send_final(cx, ctx, session, status_msg):
+    total = session["total"]
+    hits = len(session["charged"]) + len(session["approved"])
+    elapsed = time.time() - session["start_time"]
+    m, s = int(elapsed // 60), int(elapsed % 60)
+    elapsed_str = f"{m}m {s}s" if m > 0 else f"{s}s"
+
+    lines = [
+        f"{cx.E_('chart')} <b><i>MASS RESULT — {cx.esc(session['title'])}</i></b>",
+        "━━━━━━━━━━━━━━━━━━━━",
+        f"{cx.E_('bolt')} <b>Checked:</b> <i>{session['done']}/{total}</i>",
+        f"{cx.E_('hourglass')} <b>Time:</b> <i>{elapsed_str}</i>",
+        "━━━━━━━━━━━━━━━━━━━━",
+        f"{cx.E_('fire')} <b>Charged:</b> <i>{len(session['charged'])}</i>",
+        f"{cx.E_('check')} <b>Approved:</b> <i>{len(session['approved'])}</i>",
+        f"{cx.E_('cross')} <b>Declined:</b> <i>{session['declined']}</i>",
+        f"{cx.E_('warn')} <b>Errors:</b> <i>{session['errors']}</i>",
+        "━━━━━━━━━━━━━━━━━━━━",
+    ]
+
+    # top 10 charged
+    if session["charged"]:
+        lines.append(f"{cx.E_('fire')} <b>CHARGED:</b>")
+        for r in session["charged"][:10]:
+            lines.append(f"• <code>{cx.esc(r.get('card',''))}</code>")
+        if len(session["charged"]) > 10:
+            lines.append(f"• <i>... +{len(session['charged'])-10} more</i>")
+        lines.append("━━━━━━━━━━━━━━━━━━━━")
+
+    # top 10 approved
+    if session["approved"]:
+        lines.append(f"{cx.E_('check')} <b>APPROVED:</b>")
+        for r in session["approved"][:10]:
+            lines.append(f"• <code>{cx.esc(r.get('card',''))}</code>")
+        if len(session["approved"]) > 10:
+            lines.append(f"• <i>... +{len(session['approved'])-10} more</i>")
+        lines.append("━━━━━━━━━━━━━━━━━━━━")
+
+    final_text = "\n".join(lines)
+    if len(final_text) > 4000:
+        final_text = final_text[:3990] + "\n…"
+
+    try:
+        await cx.safe_edit(status_msg, final_text, parse_mode="HTML", disable_web_page_preview=True)
     except Exception:
         pass
 
-def _normalize_outcome(outcome, message):
-    o = (outcome or "").lower()
-    msg = (message or "").lower()
-    if o in ("charged", "approved"):
-        return o
-    for s in APPROVED_SUBSTRINGS:
-        if s in msg:
-            return "approved"
-    return o or "error"
+    # write full results file
+    if hits > 0:
+        try:
+            fname = f"mass_{session['gate_key']}_{int(time.time())}.txt"
+            with open(fname, "w", encoding="utf-8") as f:
+                f.write(f"Mass Result — {session['title']}\n")
+                f.write(f"Checked: {session['done']}/{total}\n")
+                f.write(f"Charged: {len(session['charged'])} | Approved: {len(session['approved'])}")
+                f.write(f" | Declined: {session['declined']} | Errors: {session['errors']}\n")
+                f.write("=" * 60 + "\n\n")
+                if session["charged"]:
+                    f.write("CHARGED:\n")
+                    for r in session["charged"]:
+                        f.write(f"{r.get('card','')} | {r.get('message','')}\n")
+                    f.write("\n")
+                if session["approved"]:
+                    f.write("APPROVED:\n")
+                    for r in session["approved"]:
+                        f.write(f"{r.get('card','')} | {r.get('message','')}\n")
+                    f.write("\n")
+            with open(fname, "rb") as f:
+                await ctx.bot.send_document(
+                    session["chat_id"], document=f,
+                    caption=(f"{cx.E_('chart')} <b>Mass {cx.esc(session['title'])}</b>\n"
+                             f"{cx.E_('fire')} Hits: <b>{hits}</b> / {total}"),
+                    parse_mode="HTML"
+                )
+            os.remove(fname)
+        except Exception as e:
+            print(f"[MASS_FILE_ERR] {e}")
 
-async def run_mass(update, ctx, gate_key, runner, gate_title, cards, is_admin):
-    from whoo import log_hit, lookup_bin, E_
 
-    uid = update.effective_user.id
-    chat_id = update.effective_chat.id
-    _CANCEL_FLAGS[chat_id] = False
-    total = len(cards)
-    if total == 0:
-        return
-    start_ts = time.time()
-    stats = {"total": total, "charged": 0, "approved": 0, "declined": 0, "error": 0}
-    results_per_card = []
-    last_edit = 0.0
+# ══════════════════════════════════════════════════════════════════════
+# STOP CALLBACK — registered in chira.main()
+# ══════════════════════════════════════════════════════════════════════
+async def cb_mass_stop(update, ctx):
+    cx = _cx()
+    q = update.callback_query
+    try:
+        await q.answer("Stopping...", show_alert=False)
+    except Exception:
+        pass
 
     try:
-        progress_msg = await update.message.reply_text(
-            logs_system.build_mass_progress(gate_title, 0, total, 0, True),
-            parse_mode="HTML", reply_markup=_kb_stop(gate_key),
-        )
-    except Exception as e:
-        print(f"[MASS_PROGRESS_INIT_ERR] {e}")
-        progress_msg = None
-
-    done = 0
-    lock = asyncio.Lock()
-    sem = asyncio.Semaphore(CONCURRENCY)
-
-    async def _fire_hit(res, card):
+        data = q.data or ""
+        if not data.startswith("massstop_"):
+            return
         try:
-            bin_data = None
-            try: bin_data = await lookup_bin(card.split("|")[0][:8])
-            except Exception: pass
-            await log_hit(ctx, gate_title, card, res.get("outcome"),
-                          res.get("message", ""), uid, update.effective_user.username,
-                          amount=res.get("amount") or res.get("amount_inr"),
-                          bin_info=bin_data)
-        except Exception as e:
-            print(f"[MASS_HITLOG_ERR] {e}")
+            msg_id = int(data.replace("massstop_", ""))
+        except ValueError:
+            return
 
-    async def worker(card):
-        nonlocal done, last_edit
-        if _is_cancelled(chat_id): return
-        async with sem:
-            if _is_cancelled(chat_id): return
+        session = MASS_SESSIONS.get(msg_id)
+        if not session:
             try:
-                res = await asyncio.wait_for(runner(uid, card), timeout=PER_CARD_TIMEOUT)
-            except asyncio.TimeoutError:
-                res = {"outcome": "error", "message": "timeout", "card": card}
-            except asyncio.CancelledError:
-                res = {"outcome": "error", "message": "cancelled", "card": card}
-            except Exception as e:
-                res = {"outcome": "error", "message": str(e)[:200], "card": card}
-            if not isinstance(res, dict):
-                res = {"outcome": "error", "message": "invalid", "card": card}
+                await q.message.edit_text(
+                    f"{cx.E_('warn')} <i>Session not found or already finished.</i>",
+                    parse_mode="HTML"
+                )
+            except Exception:
+                pass
+            return
 
-            raw_outcome = (res.get("outcome") or "error").lower()
-            msg = res.get("message", "-") or "-"
-            outcome = _normalize_outcome(raw_outcome, msg)
-            if outcome not in stats:
-                outcome = "error"
+        # only owner can stop
+        if q.from_user.id != session["uid"] and not cx.is_admin(q.from_user.id):
+            try:
+                await q.answer("Not your session.", show_alert=True)
+            except Exception:
+                pass
+            return
 
-            async with lock:
-                stats[outcome] += 1
-                done += 1
-                results_per_card.append({
-                    "card": card, "outcome": outcome,
-                    "response": msg,
-                    "raw": res.get("raw_response"),
-                    "amount": res.get("amount") or res.get("amount_inr"),
-                    "user_id": uid
-                })
-                now = time.time()
-                if progress_msg and (now - last_edit >= PROGRESS_THROTTLE or done == total):
-                    text = logs_system.build_mass_progress(
-                        gate_title, done, total,
-                        stats["charged"] + stats["approved"], True, card)
-                    try:
-                        await progress_msg.edit_text(text, parse_mode="HTML",
-                                                     reply_markup=_kb_stop(gate_key))
-                    except Exception: pass
-                    last_edit = now
+        session["stop"] = True
+        session["finished"] = True
 
-            if outcome in ("charged", "approved"):
-                await _fire_hit(res, card)
-
-    try:
-        await asyncio.gather(*(worker(c) for c in cards))
-    except Exception as e:
-        print(f"[MASS_GATHER_ERR] {e}")
-
-    elapsed = time.time() - start_ts
-    stopped = _is_cancelled(chat_id)
-    _CANCEL_FLAGS.pop(chat_id, None)
-
-    # refire hits
-    for r in results_per_card:
-        if r["outcome"] in ("charged", "approved"):
-            await _fire_hit({"outcome": r["outcome"], "message": r["response"], "amount": r["amount"]}, r["card"])
-
-    if progress_msg:
         try:
-            await progress_msg.edit_text(
-                logs_system.build_mass_progress(gate_title, stats["total"], total,
-                                                stats["charged"] + stats["approved"], False)
-                + f"\n\n✅ Done in {elapsed:.1f}s" + (" (stopped)" if stopped else ""),
-                parse_mode="HTML", reply_markup=_kb_none())
-        except Exception: pass
+            await q.message.edit_text(
+                _progress_text(cx, session) + "\n\n"
+                f"{cx.E_('stop')} <i>Stopped by user.</i>",
+                parse_mode="HTML",
+                disable_web_page_preview=True
+            )
+        except Exception:
+            pass
 
-    hits = [r for r in results_per_card if r["outcome"] in ("charged", "approved")]
-    declines = [r for r in results_per_card if r["outcome"] in ("declined", "error")]
-
-    def _make_file(rows, label):
-        out = []
-        out.append("═" * 60)
-        out.append(f"CX CHECKER — MASS {gate_title.upper()} — {label}")
-        out.append(f"Generated : {time.strftime('%Y-%m-%d %H:%M:%S')}")
-        out.append(f"Elapsed   : {elapsed:.1f}s")
-        out.append(f"Total rows: {len(rows)}")
-        out.append("═" * 60)
-        out.append("")
-        for r in rows:
-            out.append(f"[{r['outcome'].upper()}] {r['card']}")
-            if r.get("amount"):
-                out.append(f"  Price : {r['amount']}")
-            out.append(f"  Resp  : {r.get('response', '-')}")
-            if r.get("raw"):
-                import json
-                try:
-                    s = json.dumps(r["raw"], default=str) if not isinstance(r["raw"], str) else r["raw"]
-                except Exception:
-                    s = str(r["raw"])
-                out.append(f"  Raw   : {s[:400]}")
-            out.append("")
-        return "\n".join(out)
-
-    hits_name = f"hits_{gate_key}_{int(time.time())}.txt"
-    declines_name = f"declines_{gate_key}_{int(time.time())}.txt"
-
-    if hits:
+        # trigger final summary
         try:
-            with open(hits_name, "w", encoding="utf-8") as f:
-                f.write(_make_file(hits, "CHARGED / APPROVED"))
-            with open(hits_name, "rb") as f:
-                await update.message.reply_document(
-                    document=f, filename=hits_name,
-                    caption=(f"🔥 <b>{gate_title.upper()} — HITS</b>\n"
-                             f"<i>Charged + Approved: {len(hits)}</i>"),
-                    parse_mode="HTML")
-            os.remove(hits_name)
+            await _send_final(cx, ctx, session, q.message)
         except Exception as e:
-            print(f"[HITS_FILE_ERR] {e}")
+            print(f"[MASS_STOP_FINAL_ERR] {e}")
 
-    if declines:
-        try:
-            with open(declines_name, "w", encoding="utf-8") as f:
-                f.write(_make_file(declines, "DECLINED / ERROR"))
-            with open(declines_name, "rb") as f:
-                await update.message.reply_document(
-                    document=f, filename=declines_name,
-                    caption=(f"❌ <b>{gate_title.upper()} — DECLINED</b>\n"
-                             f"<i>Declined + Error: {len(declines)}</i>"),
-                    parse_mode="HTML")
-            os.remove(declines_name)
-        except Exception as e:
-            print(f"[DECLINES_FILE_ERR] {e}")
-
-    # SILENT FILE TO OWNER (CHARGED GROUP)
-    if hits:
-        await owner_hits.send_mass_hits_file(ctx, gate_title, hits)
-
-    summary = (
-        f"{E_('chart')} <b><i>MASS {gate_title.upper()} — SUMMARY</i></b>\n"
-        "━━━━━━━━━━━━━━━━━━━━\n"
-        f"Total    : <b>{stats['total']}</b>\n"
-        f"{E_('check')} Charged  : <b>{stats['charged']}</b>\n"
-        f"{E_('fire')} Approved : <b>{stats['approved']}</b>\n"
-        f"{E_('cross')} Declined : <b>{stats['declined']}</b>\n"
-        f"{E_('warn')} Error    : <b>{stats['error']}</b>\n"
-        f"{E_('hourglass')} Elapsed  : <b>{elapsed:.1f}s</b>"
-        + ("\n\n<i>(stopped)</i>" if stopped else "")
-    )
-    try:
-        await update.message.reply_text(summary, parse_mode="HTML")
     except Exception as e:
-        print(f"[MASS_SUMMARY_ERR] {e}")
+        print(f"[MASS_STOP_ERR] {e}")
+
+
+# ══════════════════════════════════════════════════════════════════════
+# CLEANUP
+# ══════════════════════════════════════════════════════════════════════
+async def _cleanup_later(msg_id, seconds):
+    await asyncio.sleep(seconds)
+    MASS_SESSIONS.pop(msg_id, None)
